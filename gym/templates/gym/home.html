@@ -1,0 +1,78 @@
+{% extends 'gym/base.html' %}
+
+{% block title %}{{ nome_academia }} - Início{% endblock %}
+
+{% block content %}
+    <section id="apresentacao">
+        <h2>Bem-vindo à {{ nome_academia }}</h2>
+        <p>{{ descricao }}</p>
+        <!-- Mídia de fundo: adicionar arquivos em gym/static/gym/imagens/ ou gym/static/gym/videos/ -->
+    </section>
+
+    <hr>
+
+    <section id="diferenciais">
+        <h2>Nossa Estrutura e Diferenciais</h2>
+        <ul>
+            {% for item in diferenciais %}
+                <li>{{ item }}</li>
+            {% endfor %}
+        </ul>
+    </section>
+
+    <hr>
+
+    <section id="planos">
+        <h2>Nossos Planos</h2>
+        <table>
+    <tr>
+        <th>Plano</th>
+        <th>Valor Mensal</th>
+        <th>Fidelidade</th>
+        <th>Entregáveis Principais</th>
+    </tr>
+    <tr>
+        <td>Plano Smart</td>
+        <td>R$ 99,90</td>
+        <td>Sem fidelidade</td>
+        <td>Musculação livre em qualquer horário</td>
+    </tr>
+    <tr>
+        <td>Plano Iron</td>
+        <td>R$ 149,90</td>
+        <td>6 meses</td>
+        <td>Musculação + coletivas + avaliação trimestral</td>
+    </tr>
+    <tr>
+        <td>Plano VIP Black</td>
+        <td>R$ 229,90</td>
+        <td>12 meses</td>
+        <td>Tudo do Iron + 5 convidados/mês + camiseta</td>
+    </tr>
+    </table>
+    </section>
+
+    <hr>
+
+    <section id="localizacao">
+        <h2>Onde Estamos</h2>
+        <p>{{ endereco }}</p>
+        <iframe
+            src="https://www.google.com/maps?q=Rua+Di%C3%A1cono+Jair+de+Oliveira,+1005+-+Santa+Rosa,+Piracicaba+-+SP,+13414-155&output=embed"
+            width="600"
+            height="450"
+            title="Localização IFITNESS"
+            frameborder="0"
+            allowfullscreen>
+        </iframe>
+    </section>
+
+    <hr>
+
+    <section id="redes">
+        <h2>Redes Sociais</h2>
+        <p>Instagram: {{ rede_social }}</p>
+        <p>Facebook: {{ rede_social }}</p>
+        <p>TikTok: {{ rede_social }}</p>
+    </section>
+{% endblock %}
