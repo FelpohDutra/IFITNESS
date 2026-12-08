@@ -1,0 +1,36 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}IFITNESS{% endblock %}</title>
+</head>
+<body>
+    <header>
+        <h1>IFITNESS</h1>
+        <nav>
+            <ul>
+                <li><a href="{% url 'home' %}">Início</a></li>
+                <li><a href="{% url 'home' %}#diferenciais">Diferenciais</a></li>
+                <li><a href="{% url 'home' %}#planos">Planos</a></li>
+                <li><a href="{% url 'home' %}#localizacao">Localização</a></li>
+                <li><a href="{% url 'home' %}#redes">Redes Sociais</a></li>
+            </ul>
+        </nav>
+        <nav>
+            <ul>
+                <li><a href="{% url 'login' %}">Entrar</a></li>
+                <li><a href="{% url 'cadastro' %}">Cadastrar</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <hr>
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+</body>
+</html>
