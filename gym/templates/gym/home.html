@@ -24,32 +24,90 @@
 
     <section id="planos">
         <h2>Nossos Planos</h2>
-        <table>
-    <tr>
-        <th>Plano</th>
-        <th>Valor Mensal</th>
-        <th>Fidelidade</th>
-        <th>Entregáveis Principais</th>
-    </tr>
-    <tr>
-        <td>Plano Smart</td>
-        <td>R$ 99,90</td>
-        <td>Sem fidelidade</td>
-        <td>Musculação livre em qualquer horário</td>
-    </tr>
-    <tr>
-        <td>Plano Iron</td>
-        <td>R$ 149,90</td>
-        <td>6 meses</td>
-        <td>Musculação + coletivas + avaliação trimestral</td>
-    </tr>
-    <tr>
-        <td>Plano VIP Black</td>
-        <td>R$ 229,90</td>
-        <td>12 meses</td>
-        <td>Tudo do Iron + 5 convidados/mês + camiseta</td>
-    </tr>
-    </table>
+        {% if planos %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Plano</th>
+                        <th>Valor Mensal</th>
+                        <th>Fidelidade</th>
+                        <th>Convidados/Mês</th>
+                        <th>Entregáveis Principais</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for plano in planos %}
+                        <tr>
+                            <td>{{ plano.nome }}</td>
+                            <td>R$ {{ plano.valor_mensal|floatformat:2 }}</td>
+                            <td>{{ plano.fidelidade_texto }}</td>
+                            <td>{{ plano.convidados_mes }}</td>
+                            <td>{{ plano.beneficios }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>Nenhum plano cadastrado no momento.</p>
+        {% endif %}
+    </section>
+
+    <hr>
+
+    <section id="horarios">
+        <h2>Modalidades e Horários</h2>
+
+        {% if modalidades %}
+            <ul>
+                {% for modalidade in modalidades %}
+                    <li><strong>{{ modalidade.nome }}:</strong> {{ modalidade.descricao }}</li>
+                {% endfor %}
+            </ul>
+
+            <form method="get" action="{% url 'home' %}#horarios">
+                <label for="modalidade">Filtrar por modalidade:</label>
+                <select name="modalidade" id="modalidade">
+                    <option value="">Todas</option>
+                    {% for modalidade in modalidades %}
+                        <option value="{{ modalidade.nome }}" {% if modalidade_selecionada|lower == modalidade.nome|lower %}selected{% endif %}>
+                            {{ modalidade.nome }}
+                        </option>
+                    {% endfor %}
+                </select>
+                <button type="submit">Filtrar</button>
+            </form>
+        {% endif %}
+
+        {% if horarios %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Modalidade</th>
+                        <th>Dias</th>
+                        <th>Horário</th>
+                        <th>Vagas</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for horario in horarios %}
+                        <tr>
+                            <td>{{ horario.modalidade.nome }}</td>
+                            <td>{{ horario.get_dias_display }}</td>
+                            <td>{{ horario.hora_inicio|time:"H:i" }} às {{ horario.hora_fim|time:"H:i" }}</td>
+                            <td>
+                                {% if horario.vagas_maximas %}
+                                    {{ horario.vagas_maximas }}
+                                {% else %}
+                                    Livre
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>Nenhum horário cadastrado para o filtro selecionado.</p>
+        {% endif %}
     </section>
 
     <hr>
