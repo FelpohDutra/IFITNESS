@@ -1,0 +1,36 @@
+
+{% extends 'gym/base.html' %}
+
+{% block title %}IFITNESS - Aula Experimental{% endblock %}
+
+{% block content %}
+
+    <section id="agendamento">
+        <h2>Agende sua aula experimental</h2>
+
+        <p>Conheça nossa estrutura e experimente nossas modalidades!</p>
+
+        {% if messages %}
+            {% for message in messages %}
+                <p>{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+
+        <form method="post" action="{% url 'agendamento' %}">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit">
+                Solicitar agendamento
+            </button>
+        </form>
+
+        <p>
+            <a href="{% url 'home' %}">
+                Voltar para a página inicial
+            </a>
+        </p>
+    </section>
+
+{% endblock %}

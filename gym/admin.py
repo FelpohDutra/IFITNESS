@@ -1,5 +1,6 @@
 from django.contrib import admin
 from .models import Horario, Modalidade, Plano
+from .models import AgendamentoExperimental
 
 
 @admin.register(Plano)
@@ -24,3 +25,22 @@ class HorarioAdmin(admin.ModelAdmin):
     list_filter = ('modalidade', 'dias', 'ativo')
     search_fields = ('modalidade__nome',)
     list_editable = ('ativo',)
+
+@admin.register(AgendamentoExperimental)
+class AgendamentoExperimentalAdmin(admin.ModelAdmin):
+    list_display = (
+        'nome',
+        'whatsapp',
+        'modalidade',
+        'turno',
+        'status',
+        'criado_em',
+    )
+
+    list_filter = ('status', 'turno', 'modalidade')
+
+    search_fields = ('nome', 'whatsapp')
+
+    list_editable = ('status',)
+
+    readonly_fields = ('criado_em',)

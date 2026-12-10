@@ -4,9 +4,14 @@
 
 {% block content %}
     <section id="apresentacao">
-        <h2>Bem-vindo à {{ nome_academia }}</h2>
-        <p>{{ descricao }}</p>
-        <!-- Mídia de fundo: adicionar arquivos em gym/static/gym/imagens/ ou gym/static/gym/videos/ -->
+    <h2>Bem-vindo à {{ nome_academia }}</h2>
+    <p>{{ descricao }}</p>
+
+    <a href="{% url 'agendamento' %}">
+        Agende sua aula experimental
+    </a>
+
+    <!-- Mídia de fundo: adicionar arquivos em gym/static/gym/imagens/ ou gym/static/gym/videos/ -->
     </section>
 
     <hr>

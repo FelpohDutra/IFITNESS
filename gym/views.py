@@ -1,6 +1,7 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
+from django.contrib import messages
 from .models import Horario, Modalidade, Plano
-
+from .forms import AgendamentoExperimentalForm
 
 def home(request):
     planos = Plano.objects.filter(ativo=True)
@@ -34,3 +35,27 @@ def home(request):
 
 def cadastrar(request):
     return render(request, 'gym/cadastro.html')
+
+def agendar_experimental(request):
+
+    if request.method == 'POST':
+        form = AgendamentoExperimentalForm(request.POST)
+
+        if form.is_valid():
+            form.save()
+
+            messages.success(
+                request,
+                'Agendamento solicitado com sucesso!'
+            )
+
+            return redirect(request.path)
+
+    else:
+        form = AgendamentoExperimentalForm()
+
+    return render(
+        request,
+        'gym/agendamento.html',
+        {'form': form}
+    )

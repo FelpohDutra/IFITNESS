@@ -79,3 +79,47 @@ class Horario(models.Model):
         inicio = self.hora_inicio.strftime('%H:%M')
         fim = self.hora_fim.strftime('%H:%M')
         return f'{self.modalidade.nome} ({self.get_dias_display()}: {inicio} - {fim})'
+
+class AgendamentoExperimental(models.Model):
+
+    TURNO_CHOICES = [
+        ('manha', 'Manhã'),
+        ('tarde', 'Tarde'),
+        ('noite', 'Noite'),
+    ]
+
+    STATUS_CHOICES = [
+        ('pendente', 'Esperando confirmação'),
+        ('confirmado', 'Agendamento confirmado'),
+        ('cancelado', 'Cancelado'),
+    ]
+
+    nome = models.CharField(max_length=120)
+    whatsapp = models.CharField(max_length=20)
+
+    modalidade = models.ForeignKey(
+        Modalidade,
+        on_delete=models.CASCADE,
+        related_name='agendamentos',
+    )
+
+    turno = models.CharField(
+        max_length=10,
+        choices=TURNO_CHOICES,
+    )
+
+    status = models.CharField(
+        max_length=20,
+        choices=STATUS_CHOICES,
+        default='pendente',
+    )
+
+    criado_em = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-criado_em']
+        verbose_name = 'Agendamento Experimental'
+        verbose_name_plural = 'Agendamentos Experimentais'
+
+    def __str__(self):
+        return f'{self.nome} - {self.modalidade.nome}'
