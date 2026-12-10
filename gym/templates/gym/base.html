@@ -14,14 +14,25 @@
                 <li><a href="{% url 'home' %}#diferenciais">Diferenciais</a></li>
                 <li><a href="{% url 'home' %}#planos">Planos</a></li>
                 <li><a href="{% url 'home' %}#horarios">Modalidades e Horários</a></li>
+                <li><a href="{% url 'home' %}#depoimentos">Depoimentos</a></li>
                 <li><a href="{% url 'home' %}#localizacao">Localização</a></li>
                 <li><a href="{% url 'home' %}#redes">Redes Sociais</a></li>
             </ul>
         </nav>
-        <nav>
+                <nav>
             <ul>
-                <li><a href="{% url 'login' %}">Entrar</a></li>
-                <li><a href="{% url 'cadastro' %}">Cadastrar</a></li>
+                {% if user.is_authenticated %}
+                    <li><a href="{% url 'area_aluno' %}">Área do Aluno</a></li>
+                    <li>
+                        <form method="post" action="{% url 'logout' %}">
+                            {% csrf_token %}
+                            <button type="submit">Sair</button>
+                        </form>
+                    </li>
+                {% else %}
+                    <li><a href="{% url 'login' %}">Entrar</a></li>
+                    <li><a href="{% url 'cadastro' %}">Cadastrar</a></li>
+                {% endif %}
             </ul>
         </nav>
     </header>

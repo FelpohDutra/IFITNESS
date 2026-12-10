@@ -117,6 +117,24 @@
 
     <hr>
 
+        <section id="depoimentos">
+        <h2>Depoimentos de Alunos</h2>
+        {% if depoimentos %}
+            <ul>
+                {% for depoimento in depoimentos %}
+                    <li>
+                        <strong>{{ depoimento.nome_exibicao }}</strong>
+                        ({{ depoimento.nota }}/5):
+                        "{{ depoimento.texto }}"
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>Nenhum depoimento publicado no momento.</p>
+        {% endif %}
+    </section>
+
+    <hr>
     <section id="localizacao">
         <h2>Onde Estamos</h2>
         <p>{{ endereco }}</p>

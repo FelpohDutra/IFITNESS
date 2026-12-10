@@ -1,12 +1,15 @@
 from django.shortcuts import render, redirect
 from django.contrib import messages
-from .models import Horario, Modalidade, Plano
-from .forms import AgendamentoExperimentalForm
+from .models import Horario, Modalidade, Plano, Depoimento
+from .forms import AgendamentoExperimentalForm, CadastroAlunoForm
+from django.contrib.auth import login
+from django.contrib.auth.decorators import login_required
 
 def home(request):
     planos = Plano.objects.filter(ativo=True)
     modalidades = Modalidade.objects.filter(ativa=True)
     modalidade_selecionada = request.GET.get('modalidade', '').strip()
+    depoimentos = Depoimento.objects.filter(aprovado=True)
 
     horarios = Horario.objects.select_related('modalidade').filter(
         ativo=True,
@@ -29,12 +32,23 @@ def home(request):
         'modalidade_selecionada': modalidade_selecionada,
         'endereco': 'Rua Diácono Jair de Oliveira, 1005 - Santa Rosa CEP 13414-155 - Piracicaba - SP',
         'rede_social': '@IFITNESS',
+        'depoimentos': depoimentos,
     }
     return render(request, 'gym/home.html', ctx)
 
 
 def cadastrar(request):
-    return render(request, 'gym/cadastro.html')
+    if request.method == 'POST':
+        form = CadastroAlunoForm(request.POST)
+        if form.is_valid():
+            user = form.save()
+            login(request, user)
+            messages.success(request, 'Cadastro realizado com sucesso!')
+            return redirect('area_aluno')
+    else:
+        form = CadastroAlunoForm()
+
+    return render(request, 'gym/cadastro.html', {'form': form})
 
 def agendar_experimental(request):
 
@@ -58,4 +72,31 @@ def agendar_experimental(request):
         request,
         'gym/agendamento.html',
         {'form': form}
+    )
+
+@login_required
+def area_aluno(request):
+    aluno = getattr(request.user, 'aluno', None)
+    matricula_ativa = None
+    fichas = []
+
+    if aluno:
+        matricula_ativa = (
+            aluno.matriculas.select_related('plano')
+            .filter(status='ativa')
+            .first()
+        )
+        fichas = (
+            aluno.fichas_treino.filter(ativa=True)
+            .prefetch_related('itens__exercicio')
+        )
+
+    return render(
+        request,
+        'gym/area_aluno.html',
+        {
+            'aluno': aluno,
+            'matricula_ativa': matricula_ativa,
+            'fichas': fichas,
+        },
     )

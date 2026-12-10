@@ -3,7 +3,21 @@
 {% block title %}Criar conta - IFITNESS{% endblock %}
 
 {% block content %}
-    <h2>Criar conta</h2>
-    <!-- PLACEHOLDER, Adicionar informações de cadastros básicos -->
-    <p><a href="{% url 'login' %}">Já tenho conta</a></p>
+    <section id="cadastro">
+        <h2>Criar conta</h2>
+
+        {% if messages %}
+            {% for message in messages %}
+                <p>{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+
+        <form method="post" action="{% url 'cadastro' %}">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Cadastrar</button>
+        </form>
+
+        <p><a href="{% url 'login' %}">Já tenho conta</a></p>
+    </section>
 {% endblock %}
