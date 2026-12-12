@@ -1,26 +1,22 @@
 :root {
-  /* 1. Superfícies Claras com Toque Sálvia */
-  --bg-page: #F2F7F4;       /* Fundo claro levemente esverdeado */
-  --bg-surface: #FFFFFF;    /* Cards e modais */
-  --bg-subtle: #E6F4EA;     /* Hover e áreas secundárias em verde suave */
+
+  --bg-page: #F2F7F4;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #E6F4EA;
   --bg-input: #FFFFFF;
 
-  /* 2. Verde Escuro Atlético (Hero, Tabelas e Rodapé) */
   --bg-forest: #0F2E1C;
   --bg-forest-border: #1D4D31;
   --text-on-forest: #FFFFFF;
   --text-on-forest-muted: #BCE8CC;
 
-  /* 3. Texto */
   --text-primary: #111827;
   --text-secondary: #374151;
   --text-muted: #6B7280;
 
-  /* Bordas */
   --border-subtle: #D5E3DA;
   --border-strong: #A7C4B2;
 
-  /* 4. Verde Esmeralda IF (Destaque e Ação) */
   --accent: #15803D;
   --accent-bright: #22C55E;
   --accent-hover: #166534;
@@ -29,7 +25,6 @@
   --if-red: #CD191E;
   --if-green: #2F9E41;
 
-  /* Estados semânticos */
   --success: #15803D;
   --warning: #B45309;
   --danger: #B91C1C;
@@ -38,11 +33,9 @@
   --table-head-bg: #15803D;
   --table-head-text: #FFFFFF;
 
-  /* Tipografia */
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Espaçamento (escala 4px / 8pt) */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -52,11 +45,9 @@
   --space-12: 3rem;
   --space-16: 4rem;
 
-  /* Raios */
   --radius-sm: 4px;
   --radius-md: 8px;
 
-  /* Transições */
   --transition-fast: 150ms ease-out;
   --container-max: 1160px;
 }
@@ -64,35 +55,29 @@
 html[data-theme="dark"] {
   color-scheme: dark;
 
-  /* 1. Superfícies Noturnas (Verde-Carvão / Floresta) */
   --bg-page: #09150E;
   --bg-surface: #0F2217;
   --bg-subtle: #163021;
   --bg-input: #0A1810;
 
-  /* 2. Destaque Estrutural (Hero e Rodapé) */
   --bg-forest: #0C1C13;
   --bg-forest-border: #1E442E;
   --text-on-forest: #ECFDF3;
   --text-on-forest-muted: #A7D7BA;
 
-  /* 3. Texto */
   --text-primary: #ECFDF3;
   --text-secondary: #B7D8C4;
   --text-muted: #84AD94;
 
-  /* Bordas */
   --border-subtle: #1D3D2A;
   --border-strong: #2E5E42;
 
-  /* 4. Verde Esmeralda IF adaptado ao escuro */
   --accent: #22C55E;
   --accent-bright: #22C55E;
   --accent-hover: #4ADE80;
   --accent-soft: rgba(34, 197, 94, 0.14);
   --on-accent: #052E16;
 
-  /* Estados semânticos */
   --success: #4ADE80;
   --warning: #FBBF24;
   --danger: #FECACA;
@@ -102,7 +87,6 @@ html[data-theme="dark"] {
   --table-head-text: #ECFDF3;
 }
 
-/* Reset básico */
 *,
 *::before,
 *::after {
@@ -209,7 +193,6 @@ hr {
   margin: var(--space-8) 0;
 }
 
-/* Utilitários */
 .container {
   width: 100%;
   max-width: var(--container-max);
@@ -247,7 +230,6 @@ hr {
   color: #FFFFFF;
 }
 
-/* Cabeçalho e Navegação */
 .site-header {
   position: sticky;
   top: 0;
@@ -381,7 +363,6 @@ hr {
   margin: 0;
 }
 
-/* Sistema de Botões */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -485,7 +466,6 @@ html[data-theme="dark"] .theme-toggle [data-theme-sun] {
   color: var(--text-primary);
 }
 
-/* Conteúdo Principal e Seções */
 .site-main {
   flex: 1;
   padding-block: var(--space-8) var(--space-12);
@@ -719,7 +699,6 @@ html[data-theme="dark"] .map-frame iframe {
   color: var(--text-secondary);
 }
 
-/* Superfícies, Tabelas e Formulários Base */
 .surface-card {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
@@ -799,7 +778,6 @@ textarea:hover {
   border-color: var(--text-secondary);
 }
 
-/* Mensagens do Django */
 .messages-list {
   list-style: none;
   margin: 0 0 var(--space-4);
@@ -817,7 +795,6 @@ textarea:hover {
   border-radius: var(--radius-sm);
 }
 
-/* Autenticação (Login / Cadastro / Agendamento) */
 .auth-wrapper {
   display: flex;
   justify-content: center;
@@ -897,7 +874,6 @@ textarea:hover {
   font-weight: 500;
 }
 
-/* Rodapé */
 .site-footer {
   background-color: var(--bg-forest);
   border-top: 3px solid var(--accent-bright);
@@ -924,7 +900,6 @@ textarea:hover {
   color: var(--text-on-forest-muted);
 }
 
-/* Responsivo */
 @media (max-width: 960px) {
   .nav-toggle {
     display: inline-flex;
