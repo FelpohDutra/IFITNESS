@@ -1,17 +1,25 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <title>Entrar - IFITNESS</title>
-</head>
-<body>
-    <h1>Entrar</h1>
-    <form method="post">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <input type="hidden" name="next" value="{{ next }}">
-        <button type="submit">Entrar</button>
-    </form>
-    <p><a href="{% url 'cadastro' %}">Criar conta</a></p>
-</body>
-</html>
+{% extends 'gym/base.html' %}
+
+{% block title %}Entrar - IFITNESS{% endblock %}
+
+{% block content %}
+<section class="auth-wrapper" aria-labelledby="login-heading">
+    <div class="auth-card">
+        <div class="auth-header">
+            <h1 id="login-heading">Entrar</h1>
+            <p class="auth-subtitle">Acesse sua conta da IFITNESS para gerenciar seus treinos.</p>
+        </div>
+
+        <form method="post" class="auth-form">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <input type="hidden" name="next" value="{{ next }}">
+            <button type="submit" class="btn btn-primary auth-submit">Entrar</button>
+        </form>
+
+        <p class="auth-footer">
+            Ainda não tem conta? <a href="{% url 'cadastro' %}">Criar conta</a>
+        </p>
+    </div>
+</section>
+{% endblock %}

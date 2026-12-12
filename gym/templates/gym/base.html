@@ -3,46 +3,145 @@
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0F2E1C">
     <title>{% block title %}IFITNESS{% endblock %}</title>
+    <script>
+        (function () {
+            var saved = localStorage.getItem('ifitness-theme');
+            var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            if (saved === 'dark' || (!saved && prefersDark)) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+    <script src="{% static 'js/main.js' %}" defer></script>
 </head>
 <body>
-    <header>
-        <h1>IFITNESS</h1>
-        <nav>
-            <ul>
-                <li><a href="{% url 'home' %}">Início</a></li>
-                <li><a href="{% url 'home' %}#diferenciais">Diferenciais</a></li>
-                <li><a href="{% url 'home' %}#planos">Planos</a></li>
-                <li><a href="{% url 'home' %}#horarios">Modalidades e Horários</a></li>
-                <li><a href="{% url 'home' %}#depoimentos">Depoimentos</a></li>
-                <li><a href="{% url 'home' %}#localizacao">Localização</a></li>
-                <li><a href="{% url 'home' %}#redes">Redes Sociais</a></li>
-            </ul>
-        </nav>
-                <nav>
-            <ul>
-                {% if user.is_authenticated %}
-                    <li><a href="{% url 'area_aluno' %}">Área do Aluno</a></li>
-                    <li>
-                        <form method="post" action="{% url 'logout' %}">
-                            {% csrf_token %}
-                            <button type="submit">Sair</button>
-                        </form>
-                    </li>
-                {% else %}
-                    <li><a href="{% url 'login' %}">Entrar</a></li>
-                    <li><a href="{% url 'cadastro' %}">Cadastrar</a></li>
-                {% endif %}
-            </ul>
-        </nav>
+    <a class="skip-link" href="#main-content">Pular para o conteúdo</a>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="{% url 'home' %}" aria-label="IFITNESS - Página inicial">
+                <span class="brand-wordmark">
+                    <svg class="brand-if-mark" viewBox="0 0 36 48" aria-hidden="true">
+                        <circle cx="5.5" cy="5.5" r="5" fill="#CD191E"></circle>
+                        <rect x="13" y="0.5" width="10" height="10" rx="2" fill="#2F9E41"></rect>
+                        <rect x="25" y="0.5" width="10" height="10" rx="2" fill="#2F9E41"></rect>
+                        <rect x="1" y="12.5" width="10" height="10" rx="2" fill="#2F9E41"></rect>
+                        <rect x="13" y="12.5" width="10" height="10" rx="2" fill="#2F9E41"></rect>
+                        <rect x="1" y="24.5" width="10" height="10" rx="2" fill="#2F9E41"></rect>
+                        <rect x="13" y="24.5" width="10" height="10" rx="2" fill="#2F9E41"></rect>
+                        <rect x="25" y="24.5" width="10" height="10" rx="2" fill="#2F9E41"></rect>
+                        <rect x="1" y="36.5" width="10" height="10" rx="2" fill="#2F9E41"></rect>
+                        <rect x="13" y="36.5" width="10" height="10" rx="2" fill="#2F9E41"></rect>
+                    </svg>
+                    <span>ITNESS</span>
+                </span>
+            </a>
+
+            <button
+                type="button"
+                class="nav-toggle"
+                data-nav-toggle
+                aria-expanded="false"
+                aria-controls="main-navigation"
+                aria-label="Abrir menu"
+            >
+                <svg data-icon-open viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+                <svg data-icon-close hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+
+            <div class="header-nav-group" id="main-navigation" data-nav-menu>
+                <nav aria-label="Navegação principal">
+                    <ul class="nav-list">
+                        <li><a class="nav-link" href="{% url 'home' %}#diferenciais">Diferenciais</a></li>
+                        <li><a class="nav-link" href="{% url 'home' %}#planos">Planos</a></li>
+                        <li><a class="nav-link" href="{% url 'home' %}#horarios">Modalidades e Horários</a></li>
+                        <li><a class="nav-link" href="{% url 'home' %}#depoimentos">Depoimentos</a></li>
+                        <li><a class="nav-link" href="{% url 'home' %}#localizacao">Localização</a></li>
+                        <li><a class="nav-link" href="{% url 'home' %}#redes">Redes Sociais</a></li>
+                    </ul>
+                </nav>
+
+                <nav aria-label="Conta do usuário">
+                    <ul class="auth-nav">
+                        <li>
+                            <button
+                                type="button"
+                                class="theme-toggle"
+                                data-theme-toggle
+                                aria-pressed="false"
+                                aria-label="Ativar modo noturno"
+                                title="Alternar tema"
+                            >
+                                <svg data-theme-moon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                                </svg>
+                                <svg data-theme-sun viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <circle cx="12" cy="12" r="5"></circle>
+                                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                                </svg>
+                            </button>
+                        </li>
+                        {% if user.is_authenticated %}
+                            <li><a class="btn btn-secondary" href="{% url 'area_aluno' %}">Área do Aluno</a></li>
+                            <li>
+                                <form method="post" action="{% url 'logout' %}">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-ghost">Sair</button>
+                                </form>
+                            </li>
+                        {% else %}
+                            <li><a class="btn btn-ghost" href="{% url 'login' %}">Entrar</a></li>
+                            <li><a class="btn btn-primary" href="{% url 'cadastro' %}">Cadastrar</a></li>
+                        {% endif %}
+                    </ul>
+                </nav>
+            </div>
+        </div>
     </header>
 
-    <hr>
-
-    <main>
-        {% block content %}
-        {% endblock %}
+    <main id="main-content" class="site-main">
+        <div class="container">
+            {% block content %}
+            {% endblock %}
+        </div>
     </main>
 
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <span class="footer-brand brand-wordmark brand-wordmark--inline">
+                <svg class="brand-if-mark brand-if-mark--inline" viewBox="0 0 36 48" aria-hidden="true">
+                    <circle cx="5.5" cy="5.5" r="5" fill="#CD191E"></circle>
+                    <rect x="13" y="0.5" width="10" height="10" rx="2" fill="#2F9E41"></rect>
+                    <rect x="25" y="0.5" width="10" height="10" rx="2" fill="#2F9E41"></rect>
+                    <rect x="1" y="12.5" width="10" height="10" rx="2" fill="#2F9E41"></rect>
+                    <rect x="13" y="12.5" width="10" height="10" rx="2" fill="#2F9E41"></rect>
+                    <rect x="1" y="24.5" width="10" height="10" rx="2" fill="#2F9E41"></rect>
+                    <rect x="13" y="24.5" width="10" height="10" rx="2" fill="#2F9E41"></rect>
+                    <rect x="25" y="24.5" width="10" height="10" rx="2" fill="#2F9E41"></rect>
+                    <rect x="1" y="36.5" width="10" height="10" rx="2" fill="#2F9E41"></rect>
+                    <rect x="13" y="36.5" width="10" height="10" rx="2" fill="#2F9E41"></rect>
+                </svg>
+                <span>ITNESS</span>
+            </span>
+            <p class="footer-meta">Rua Diácono Jair de Oliveira, 1005 - Santa Rosa, Piracicaba - SP</p>
+        </div>
+    </footer>
 </body>
 </html>
