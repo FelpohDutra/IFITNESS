@@ -25,6 +25,7 @@
   --accent-bright: #22C55E;
   --accent-hover: #166534;
   --accent-soft: #DCFCE7;
+  --on-accent: #FFFFFF;
   --if-red: #CD191E;
   --if-green: #2F9E41;
 
@@ -32,6 +33,10 @@
   --success: #15803D;
   --warning: #B45309;
   --danger: #B91C1C;
+  --danger-bg: #FEF2F2;
+  --danger-border: #FECACA;
+  --table-head-bg: #15803D;
+  --table-head-text: #FFFFFF;
 
   /* Tipografia */
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -54,6 +59,47 @@
   /* Transições */
   --transition-fast: 150ms ease-out;
   --container-max: 1160px;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* 1. Superfícies Noturnas (Verde-Carvão / Floresta) */
+  --bg-page: #09150E;
+  --bg-surface: #0F2217;
+  --bg-subtle: #163021;
+  --bg-input: #0A1810;
+
+  /* 2. Destaque Estrutural (Hero e Rodapé) */
+  --bg-forest: #0C1C13;
+  --bg-forest-border: #1E442E;
+  --text-on-forest: #ECFDF3;
+  --text-on-forest-muted: #A7D7BA;
+
+  /* 3. Texto */
+  --text-primary: #ECFDF3;
+  --text-secondary: #B7D8C4;
+  --text-muted: #84AD94;
+
+  /* Bordas */
+  --border-subtle: #1D3D2A;
+  --border-strong: #2E5E42;
+
+  /* 4. Verde Esmeralda IF adaptado ao escuro */
+  --accent: #22C55E;
+  --accent-bright: #22C55E;
+  --accent-hover: #4ADE80;
+  --accent-soft: rgba(34, 197, 94, 0.14);
+  --on-accent: #052E16;
+
+  /* Estados semânticos */
+  --success: #4ADE80;
+  --warning: #FBBF24;
+  --danger: #FECACA;
+  --danger-bg: #3B1212;
+  --danger-border: #7F1D1D;
+  --table-head-bg: #143322;
+  --table-head-text: #ECFDF3;
 }
 
 /* Reset básico */
@@ -151,6 +197,10 @@ img,
 svg {
   display: block;
   max-width: 100%;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 hr {
@@ -362,14 +412,56 @@ hr {
 
 .btn-primary {
   background-color: var(--accent);
-  color: #FFFFFF;
+  color: var(--on-accent);
+  font-weight: 600;
   border-radius: 9999px;
   padding-inline: var(--space-6);
 }
 
 .btn-primary:hover {
   background-color: var(--accent-hover);
-  color: #FFFFFF;
+  color: var(--on-accent);
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  background-color: transparent;
+  border: 0;
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast), transform 60ms ease-out;
+}
+
+.theme-toggle:hover {
+  background-color: var(--bg-subtle);
+  color: var(--text-primary);
+}
+
+.theme-toggle:active {
+  transform: scale(0.97);
+}
+
+.theme-toggle svg {
+  width: 18px;
+  height: 18px;
+}
+
+.theme-toggle [data-theme-sun] {
+  display: none;
+}
+
+html[data-theme="dark"] .theme-toggle [data-theme-moon] {
+  display: none;
+}
+
+html[data-theme="dark"] .theme-toggle [data-theme-sun] {
+  display: block;
 }
 
 .btn-secondary {
@@ -469,6 +561,7 @@ hr {
 }
 
 .feature-item {
+  position: relative;
   display: flex;
   align-items: center;
   gap: var(--space-3);
@@ -478,6 +571,13 @@ hr {
   border-radius: var(--radius-md);
   color: var(--text-primary);
   font-size: 0.9375rem;
+  transition: transform 180ms cubic-bezier(0.23, 1, 0.32, 1), border-color var(--transition-fast);
+}
+
+.feature-item:hover {
+  z-index: 2;
+  transform: scale(1.04);
+  border-color: var(--accent);
 }
 
 .feature-item svg {
@@ -583,6 +683,10 @@ hr {
   border: 0;
 }
 
+html[data-theme="dark"] .map-frame iframe {
+  filter: brightness(0.88) contrast(1.04);
+}
+
 .social-list {
   display: flex;
   flex-wrap: wrap;
@@ -649,8 +753,8 @@ td {
 th {
   font-size: 0.8125rem;
   font-weight: 600;
-  color: #FFFFFF;
-  background-color: var(--accent);
+  color: var(--table-head-text);
+  background-color: var(--table-head-bg);
   white-space: nowrap;
 }
 
@@ -770,8 +874,8 @@ textarea:hover {
   padding: var(--space-3);
   font-size: 0.875rem;
   color: var(--danger);
-  background-color: #FEF2F2;
-  border: 1px solid #FECACA;
+  background-color: var(--danger-bg);
+  border: 1px solid var(--danger-border);
   border-radius: var(--radius-sm);
 }
 
@@ -861,6 +965,12 @@ textarea:hover {
   .auth-nav .btn {
     min-height: 44px;
     flex: 1;
+  }
+
+  .theme-toggle {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
   }
 }
 
