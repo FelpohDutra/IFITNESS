@@ -1,22 +1,30 @@
 :root {
-  /* Superfícies */
-  --bg-page: #F7F6F2;
-  --bg-surface: #FFFFFF;
-  --bg-subtle: #EFECE6;
+  /* 1. Superfícies Claras com Toque Sálvia */
+  --bg-page: #F2F7F4;       /* Fundo claro levemente esverdeado */
+  --bg-surface: #FFFFFF;    /* Cards e modais */
+  --bg-subtle: #E6F4EA;     /* Hover e áreas secundárias em verde suave */
+  --bg-input: #FFFFFF;
 
-  /* Texto */
-  --text-primary: #18181B;
-  --text-secondary: #52525B;
-  --text-muted: #71717A;
+  /* 2. Verde Escuro Atlético (Hero, Tabelas e Rodapé) */
+  --bg-forest: #0F2E1C;
+  --bg-forest-border: #1D4D31;
+  --text-on-forest: #FFFFFF;
+  --text-on-forest-muted: #BCE8CC;
+
+  /* 3. Texto */
+  --text-primary: #111827;
+  --text-secondary: #374151;
+  --text-muted: #6B7280;
 
   /* Bordas */
-  --border-subtle: #E4E2DC;
-  --border-strong: #C9C5BC;
+  --border-subtle: #D5E3DA;
+  --border-strong: #A7C4B2;
 
-  /* Cor de destaque (Verde IF) */
-  --accent: #218848;
-  --accent-hover: #196D39;
-  --accent-soft: #ECFDF3;
+  /* 4. Verde Esmeralda IF (Destaque e Ação) */
+  --accent: #15803D;
+  --accent-bright: #22C55E;
+  --accent-hover: #166534;
+  --accent-soft: #DCFCE7;
   --if-red: #CD191E;
   --if-green: #2F9E41;
 
@@ -195,6 +203,7 @@ hr {
   top: 0;
   z-index: 40;
   background-color: var(--bg-surface);
+  border-top: 4px solid var(--accent);
   border-bottom: 1px solid var(--border-subtle);
 }
 
@@ -395,16 +404,52 @@ hr {
   border-top: 1px solid var(--border-subtle);
 }
 
+.page-section > h2 {
+  padding-left: var(--space-3);
+  border-left: 4px solid var(--accent);
+}
+
 .page-section--first {
   padding-top: 0;
   border-top: 0;
 }
 
 .hero-card {
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-forest);
+  border: 1px solid var(--bg-forest-border);
   border-radius: var(--radius-md);
-  padding: var(--space-8);
+  padding: var(--space-12) var(--space-8);
+  color: var(--text-on-forest);
+}
+
+.hero-card h1 {
+  color: var(--text-on-forest);
+}
+
+.hero-card p {
+  color: var(--text-on-forest-muted);
+}
+
+.hero-card .btn-primary {
+  background-color: var(--accent-bright);
+  color: #052E16;
+  font-weight: 600;
+}
+
+.hero-card .btn-primary:hover {
+  background-color: #4ADE80;
+  color: #052E16;
+}
+
+.hero-card .btn-secondary {
+  background-color: transparent;
+  color: var(--text-on-forest);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.hero-card .btn-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: var(--text-on-forest);
 }
 
 .hero-actions {
@@ -425,7 +470,7 @@ hr {
 
 .feature-item {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: var(--space-3);
   padding: var(--space-4);
   background-color: var(--bg-surface);
@@ -436,11 +481,13 @@ hr {
 }
 
 .feature-item svg {
-  width: 18px;
-  height: 18px;
+  width: 34px;
+  height: 34px;
+  padding: 7px;
+  background-color: var(--accent-soft);
   color: var(--accent);
+  border-radius: var(--radius-sm);
   flex-shrink: 0;
-  margin-top: 3px;
 }
 
 .modality-list {
@@ -456,6 +503,7 @@ hr {
   padding: var(--space-4);
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
+  border-top: 3px solid var(--accent);
   border-radius: var(--radius-md);
   font-size: 0.9375rem;
   color: var(--text-secondary);
@@ -551,6 +599,16 @@ hr {
   border-radius: var(--radius-md);
   font-size: 0.9375rem;
   color: var(--text-primary);
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.social-pill svg {
+  color: var(--accent);
+}
+
+.social-pill:hover {
+  border-color: var(--accent);
+  background-color: var(--accent-soft);
 }
 
 .social-pill span {
@@ -591,8 +649,8 @@ td {
 th {
   font-size: 0.8125rem;
   font-weight: 600;
-  color: var(--text-secondary);
-  background-color: var(--bg-subtle);
+  color: #FFFFFF;
+  background-color: var(--accent);
   white-space: nowrap;
 }
 
@@ -601,7 +659,7 @@ tbody tr:last-child td {
 }
 
 tbody tr:hover {
-  background-color: var(--bg-page);
+  background-color: var(--bg-subtle);
 }
 
 label {
@@ -625,7 +683,7 @@ textarea {
   font-family: inherit;
   font-size: 0.9375rem;
   color: var(--text-primary);
-  background-color: var(--bg-surface);
+  background-color: var(--bg-input);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
   transition: border-color var(--transition-fast);
@@ -737,8 +795,8 @@ textarea:hover {
 
 /* Rodapé */
 .site-footer {
-  background-color: var(--bg-surface);
-  border-top: 1px solid var(--border-subtle);
+  background-color: var(--bg-forest);
+  border-top: 3px solid var(--accent-bright);
   padding-block: var(--space-6);
 }
 
@@ -753,13 +811,13 @@ textarea:hover {
 .footer-brand {
   font-size: 0.875rem;
   font-weight: 600;
-  color: var(--text-primary);
+  color: var(--text-on-forest);
 }
 
 .footer-meta {
   margin: 0;
   font-size: 0.8125rem;
-  color: var(--text-muted);
+  color: var(--text-on-forest-muted);
 }
 
 /* Responsivo */
