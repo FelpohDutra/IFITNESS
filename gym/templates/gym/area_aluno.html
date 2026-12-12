@@ -3,67 +3,73 @@
 {% block title %}Área do Aluno - IFITNESS{% endblock %}
 
 {% block content %}
-    <section id="area-aluno">
-        <h2>Área do Aluno</h2>
+    <section id="area-aluno" class="page-section page-section--first">
+        <h1>Área do Aluno</h1>
 
         {% if aluno %}
             <p>Olá, <strong>{{ aluno.nome }}</strong>!</p>
 
-            <h3>Minha Matrícula</h3>
-            {% if matricula_ativa %}
-                <p>
-                    <strong>Plano:</strong> {{ matricula_ativa.plano.nome }}
-                    (R$ {{ matricula_ativa.plano.valor_mensal|floatformat:2 }}/mês) —
-                    <strong>Status:</strong> {{ matricula_ativa.get_status_display }}
-                </p>
-            {% else %}
-                <p>Você ainda não possui uma matrícula ativa.</p>
-            {% endif %}
+            <div class="surface-card">
+                <h2>Minha Matrícula</h2>
+                {% if matricula_ativa %}
+                    <p style="margin-bottom: 0;">
+                        <strong>Plano:</strong> {{ matricula_ativa.plano.nome }}
+                        (R$ {{ matricula_ativa.plano.valor_mensal|floatformat:2 }}/mês) —
+                        <strong>Status:</strong> {{ matricula_ativa.get_status_display }}
+                    </p>
+                {% else %}
+                    <p style="margin-bottom: 0;">Você ainda não possui uma matrícula ativa.</p>
+                {% endif %}
+            </div>
 
-            <hr>
-
-            <h3>Minhas Fichas de Treino</h3>
+            <h2>Minhas Fichas de Treino</h2>
             {% if fichas %}
                 {% for ficha in fichas %}
-                    <h4>{{ ficha.titulo }}</h4>
-                    {% if ficha.objetivo %}
-                        <p><strong>Objetivo:</strong> {{ ficha.objetivo }}</p>
-                    {% endif %}
+                    <div class="surface-card">
+                        <h3>{{ ficha.titulo }}</h3>
+                        {% if ficha.objetivo %}
+                            <p><strong>Objetivo:</strong> {{ ficha.objetivo }}</p>
+                        {% endif %}
 
-                    {% if ficha.itens.all %}
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>Exercício</th>
-                                    <th>Grupo Muscular</th>
-                                    <th>Séries</th>
-                                    <th>Repetições</th>
-                                    <th>Descanso</th>
-                                    <th>Observação</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {% for item in ficha.itens.all %}
-                                    <tr>
-                                        <td>{{ item.exercicio.nome }}</td>
-                                        <td>{{ item.exercicio.grupo_muscular }}</td>
-                                        <td>{{ item.series }}</td>
-                                        <td>{{ item.repeticoes }}</td>
-                                        <td>{{ item.descanso_segundos }}s</td>
-                                        <td>{{ item.observacao|default:"-" }}</td>
-                                    </tr>
-                                {% endfor %}
-                            </tbody>
-                        </table>
-                    {% else %}
-                        <p>Nenhum exercício cadastrado nesta ficha ainda.</p>
-                    {% endif %}
+                        {% if ficha.itens.all %}
+                            <div class="table-wrapper">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Exercício</th>
+                                            <th>Grupo Muscular</th>
+                                            <th>Séries</th>
+                                            <th>Repetições</th>
+                                            <th>Descanso</th>
+                                            <th>Observação</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for item in ficha.itens.all %}
+                                            <tr>
+                                                <td><strong>{{ item.exercicio.nome }}</strong></td>
+                                                <td>{{ item.exercicio.grupo_muscular }}</td>
+                                                <td>{{ item.series }}</td>
+                                                <td>{{ item.repeticoes }}</td>
+                                                <td>{{ item.descanso_segundos }}s</td>
+                                                <td>{{ item.observacao|default:"-" }}</td>
+                                            </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        {% else %}
+                            <p style="margin-bottom: 0;">Nenhum exercício cadastrado nesta ficha ainda.</p>
+                        {% endif %}
+                    </div>
                 {% endfor %}
             {% else %}
                 <p>Nenhuma ficha de treino ativa no momento.</p>
             {% endif %}
         {% else %}
-            <p>Esta conta ainda não está vinculada a um perfil de aluno.</p>
+            <div class="surface-card">
+                <p style="margin-bottom: 0;">Esta conta ainda não está vinculada a um perfil de aluno.</p>
+            </div>
         {% endif %}
     </section>
 {% endblock %}

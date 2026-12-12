@@ -3,21 +3,28 @@
 {% block title %}Criar conta - IFITNESS{% endblock %}
 
 {% block content %}
-    <section id="cadastro">
-        <h2>Criar conta</h2>
+    <section id="cadastro" class="auth-wrapper" aria-labelledby="cadastro-heading">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h1 id="cadastro-heading">Criar conta</h1>
+                <p class="auth-subtitle">Cadastre-se para acessar sua área do aluno na IFITNESS.</p>
+            </div>
 
-        {% if messages %}
-            {% for message in messages %}
-                <p>{{ message }}</p>
-            {% endfor %}
-        {% endif %}
+            {% if messages %}
+                <ul class="messages-list" role="status" aria-live="polite">
+                    {% for message in messages %}
+                        <li class="message-item">{{ message }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
 
-        <form method="post" action="{% url 'cadastro' %}">
-            {% csrf_token %}
-            {{ form.as_p }}
-            <button type="submit">Cadastrar</button>
-        </form>
+            <form method="post" action="{% url 'cadastro' %}" class="auth-form">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit" class="btn btn-primary auth-submit">Cadastrar</button>
+            </form>
 
-        <p><a href="{% url 'login' %}">Já tenho conta</a></p>
+            <p class="auth-footer">Já tem conta? <a href="{% url 'login' %}">Entrar</a></p>
+        </div>
     </section>
 {% endblock %}

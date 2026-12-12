@@ -1,36 +1,38 @@
-
 {% extends 'gym/base.html' %}
 
 {% block title %}IFITNESS - Aula Experimental{% endblock %}
 
 {% block content %}
+    <section id="agendamento" class="auth-wrapper" aria-labelledby="agendamento-heading">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h1 id="agendamento-heading">Agende sua aula experimental</h1>
+                <p class="auth-subtitle">Conheça nossa estrutura e experimente nossas modalidades!</p>
+            </div>
 
-    <section id="agendamento">
-        <h2>Agende sua aula experimental</h2>
+            {% if messages %}
+                <ul class="messages-list" role="status" aria-live="polite">
+                    {% for message in messages %}
+                        <li class="message-item">{{ message }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
 
-        <p>Conheça nossa estrutura e experimente nossas modalidades!</p>
+            <form method="post" action="{% url 'agendamento' %}" class="auth-form">
+                {% csrf_token %}
 
-        {% if messages %}
-            {% for message in messages %}
-                <p>{{ message }}</p>
-            {% endfor %}
-        {% endif %}
+                {{ form.as_p }}
 
-        <form method="post" action="{% url 'agendamento' %}">
-            {% csrf_token %}
+                <button type="submit" class="btn btn-primary auth-submit">
+                    Solicitar agendamento
+                </button>
+            </form>
 
-            {{ form.as_p }}
-
-            <button type="submit">
-                Solicitar agendamento
-            </button>
-        </form>
-
-        <p>
-            <a href="{% url 'home' %}">
-                Voltar para a página inicial
-            </a>
-        </p>
+            <p class="auth-footer">
+                <a href="{% url 'home' %}">
+                    Voltar para a página inicial
+                </a>
+            </p>
+        </div>
     </section>
-
 {% endblock %}

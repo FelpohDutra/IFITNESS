@@ -3,129 +3,143 @@
 {% block title %}{{ nome_academia }} - Início{% endblock %}
 
 {% block content %}
-    <section id="apresentacao">
-    <h2>Bem-vindo à {{ nome_academia }}</h2>
-    <p>{{ descricao }}</p>
+    <section id="apresentacao" class="page-section page-section--first">
+        <div class="hero-card">
+            <h1>Bem-vindo à <span class="brand-wordmark brand-wordmark--inline"><svg class="brand-if-mark brand-if-mark--inline" viewBox="0 0 36 48" aria-hidden="true"><circle cx="5.5" cy="5.5" r="5" fill="#CD191E"></circle><rect x="13" y="0.5" width="10" height="10" rx="2" fill="#2F9E41"></rect><rect x="25" y="0.5" width="10" height="10" rx="2" fill="#2F9E41"></rect><rect x="1" y="12.5" width="10" height="10" rx="2" fill="#2F9E41"></rect><rect x="13" y="12.5" width="10" height="10" rx="2" fill="#2F9E41"></rect><rect x="1" y="24.5" width="10" height="10" rx="2" fill="#2F9E41"></rect><rect x="13" y="24.5" width="10" height="10" rx="2" fill="#2F9E41"></rect><rect x="25" y="24.5" width="10" height="10" rx="2" fill="#2F9E41"></rect><rect x="1" y="36.5" width="10" height="10" rx="2" fill="#2F9E41"></rect><rect x="13" y="36.5" width="10" height="10" rx="2" fill="#2F9E41"></rect></svg><span>{{ nome_academia|slice:"2:" }}</span></span></h1>
+            <p>{{ descricao }}</p>
 
-    <a href="{% url 'agendamento' %}">
-        Agende sua aula experimental
-    </a>
-
-    <!-- Mídia de fundo: adicionar arquivos em gym/static/gym/imagens/ ou gym/static/gym/videos/ -->
+            <div class="hero-actions">
+                <a class="btn btn-primary" href="{% url 'agendamento' %}">
+                    Agende sua aula experimental
+                </a>
+                <a class="btn btn-secondary" href="{% url 'home' %}#planos">
+                    Ver planos
+                </a>
+            </div>
+        </div>
+        <!-- Mídia de fundo: adicionar arquivos em gym/static/gym/imagens/ ou gym/static/gym/videos/ -->
     </section>
 
-    <hr>
-
-    <section id="diferenciais">
+    <section id="diferenciais" class="page-section">
         <h2>Nossa Estrutura e Diferenciais</h2>
-        <ul>
+        <ul class="feature-list">
             {% for item in diferenciais %}
-                <li>{{ item }}</li>
+                <li class="feature-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                    <span>{{ item }}</span>
+                </li>
             {% endfor %}
         </ul>
     </section>
 
-    <hr>
-
-    <section id="planos">
+    <section id="planos" class="page-section">
         <h2>Nossos Planos</h2>
         {% if planos %}
-            <table>
-                <thead>
-                    <tr>
-                        <th>Plano</th>
-                        <th>Valor Mensal</th>
-                        <th>Fidelidade</th>
-                        <th>Convidados/Mês</th>
-                        <th>Entregáveis Principais</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for plano in planos %}
+            <div class="table-wrapper">
+                <table>
+                    <thead>
                         <tr>
-                            <td>{{ plano.nome }}</td>
-                            <td>R$ {{ plano.valor_mensal|floatformat:2 }}</td>
-                            <td>{{ plano.fidelidade_texto }}</td>
-                            <td>{{ plano.convidados_mes }}</td>
-                            <td>{{ plano.beneficios }}</td>
+                            <th>Plano</th>
+                            <th>Valor Mensal</th>
+                            <th>Fidelidade</th>
+                            <th>Convidados/Mês</th>
+                            <th>Entregáveis Principais</th>
                         </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
+                    </thead>
+                    <tbody>
+                        {% for plano in planos %}
+                            <tr>
+                                <td><strong>{{ plano.nome }}</strong></td>
+                                <td>R$ {{ plano.valor_mensal|floatformat:2 }}</td>
+                                <td>{{ plano.fidelidade_texto }}</td>
+                                <td>{{ plano.convidados_mes }}</td>
+                                <td>{{ plano.beneficios }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
         {% else %}
             <p>Nenhum plano cadastrado no momento.</p>
         {% endif %}
     </section>
 
-    <hr>
-
-    <section id="horarios">
+    <section id="horarios" class="page-section">
         <h2>Modalidades e Horários</h2>
 
         {% if modalidades %}
-            <ul>
+            <ul class="modality-list">
                 {% for modalidade in modalidades %}
-                    <li><strong>{{ modalidade.nome }}:</strong> {{ modalidade.descricao }}</li>
+                    <li class="modality-item">
+                        <strong>{{ modalidade.nome }}</strong>
+                        {{ modalidade.descricao }}
+                    </li>
                 {% endfor %}
             </ul>
 
-            <form method="get" action="{% url 'home' %}#horarios">
-                <label for="modalidade">Filtrar por modalidade:</label>
-                <select name="modalidade" id="modalidade">
-                    <option value="">Todas</option>
-                    {% for modalidade in modalidades %}
-                        <option value="{{ modalidade.nome }}" {% if modalidade_selecionada|lower == modalidade.nome|lower %}selected{% endif %}>
-                            {{ modalidade.nome }}
-                        </option>
-                    {% endfor %}
-                </select>
-                <button type="submit">Filtrar</button>
+            <form method="get" action="{% url 'home' %}#horarios" class="filter-bar">
+                <div class="filter-field">
+                    <label for="modalidade">Filtrar por modalidade</label>
+                    <select name="modalidade" id="modalidade">
+                        <option value="">Todas</option>
+                        {% for modalidade in modalidades %}
+                            <option value="{{ modalidade.nome }}" {% if modalidade_selecionada|lower == modalidade.nome|lower %}selected{% endif %}>
+                                {{ modalidade.nome }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-secondary">Filtrar</button>
             </form>
         {% endif %}
 
         {% if horarios %}
-            <table>
-                <thead>
-                    <tr>
-                        <th>Modalidade</th>
-                        <th>Dias</th>
-                        <th>Horário</th>
-                        <th>Vagas</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for horario in horarios %}
+            <div class="table-wrapper">
+                <table>
+                    <thead>
                         <tr>
-                            <td>{{ horario.modalidade.nome }}</td>
-                            <td>{{ horario.get_dias_display }}</td>
-                            <td>{{ horario.hora_inicio|time:"H:i" }} às {{ horario.hora_fim|time:"H:i" }}</td>
-                            <td>
-                                {% if horario.vagas_maximas %}
-                                    {{ horario.vagas_maximas }}
-                                {% else %}
-                                    Livre
-                                {% endif %}
-                            </td>
+                            <th>Modalidade</th>
+                            <th>Dias</th>
+                            <th>Horário</th>
+                            <th>Vagas</th>
                         </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
+                    </thead>
+                    <tbody>
+                        {% for horario in horarios %}
+                            <tr>
+                                <td><strong>{{ horario.modalidade.nome }}</strong></td>
+                                <td>{{ horario.get_dias_display }}</td>
+                                <td>{{ horario.hora_inicio|time:"H:i" }} às {{ horario.hora_fim|time:"H:i" }}</td>
+                                <td>
+                                    {% if horario.vagas_maximas %}
+                                        {{ horario.vagas_maximas }}
+                                    {% else %}
+                                        Livre
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
         {% else %}
             <p>Nenhum horário cadastrado para o filtro selecionado.</p>
         {% endif %}
     </section>
 
-    <hr>
-
-        <section id="depoimentos">
+    <section id="depoimentos" class="page-section">
         <h2>Depoimentos de Alunos</h2>
         {% if depoimentos %}
-            <ul>
+            <ul class="testimonial-list">
                 {% for depoimento in depoimentos %}
-                    <li>
-                        <strong>{{ depoimento.nome_exibicao }}</strong>
-                        ({{ depoimento.nota }}/5):
-                        "{{ depoimento.texto }}"
+                    <li class="testimonial-card">
+                        <div class="testimonial-meta">
+                            <strong>{{ depoimento.nome_exibicao }}</strong>
+                            <span class="testimonial-rating">{{ depoimento.nota }}/5</span>
+                        </div>
+                        <p class="testimonial-quote">"{{ depoimento.texto }}"</p>
                     </li>
                 {% endfor %}
             </ul>
@@ -134,26 +148,44 @@
         {% endif %}
     </section>
 
-    <hr>
-    <section id="localizacao">
+    <section id="localizacao" class="page-section">
         <h2>Onde Estamos</h2>
         <p>{{ endereco }}</p>
-        <iframe
-            src="https://www.google.com/maps?q=Rua+Di%C3%A1cono+Jair+de+Oliveira,+1005+-+Santa+Rosa,+Piracicaba+-+SP,+13414-155&output=embed"
-            width="600"
-            height="450"
-            title="Localização IFITNESS"
-            frameborder="0"
-            allowfullscreen>
-        </iframe>
+        <div class="map-frame">
+            <iframe
+                src="https://www.google.com/maps?q=Rua+Di%C3%A1cono+Jair+de+Oliveira,+1005+-+Santa+Rosa,+Piracicaba+-+SP,+13414-155&output=embed"
+                title="Localização IFITNESS"
+                loading="lazy"
+                allowfullscreen>
+            </iframe>
+        </div>
     </section>
 
-    <hr>
-
-    <section id="redes">
+    <section id="redes" class="page-section">
         <h2>Redes Sociais</h2>
-        <p>Instagram: {{ rede_social }}</p>
-        <p>Facebook: {{ rede_social }}</p>
-        <p>TikTok: {{ rede_social }}</p>
+        <div class="social-list">
+            <div class="social-pill">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+                <strong>Instagram:</strong> <span>{{ rede_social }}</span>
+            </div>
+            <div class="social-pill">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                </svg>
+                <strong>Facebook:</strong> <span>{{ rede_social }}</span>
+            </div>
+            <div class="social-pill">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M9 18V5l12-2v13"></path>
+                    <circle cx="6" cy="18" r="3"></circle>
+                    <circle cx="18" cy="16" r="3"></circle>
+                </svg>
+                <strong>TikTok:</strong> <span>{{ rede_social }}</span>
+            </div>
+        </div>
     </section>
 {% endblock %}
